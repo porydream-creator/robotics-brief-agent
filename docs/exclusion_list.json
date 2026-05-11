@@ -1,0 +1,17 @@
+{
+  "_comment": "이 파일은 STEP 0 피드백 처리 시 자동 업데이트됩니다.",
+  "domains": [
+    "drone",
+    "UAV",
+    "unmanned aerial vehicle",
+    "unmanned aerial",
+    "드론",
+    "무인항공",
+    "quadrotor",
+    "multirotor",
+    "fixed-wing"
+  ],
+  "patterns": [],
+  "sources": [],
+  "_updated_at": "2026-05-11"
+}

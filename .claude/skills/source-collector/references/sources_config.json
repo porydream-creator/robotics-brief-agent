@@ -1,0 +1,93 @@
+{
+  "arxiv": {
+    "categories": ["cs.RO", "cs.AI", "cs.LG"],
+    "max_results": 50,
+    "days_back": 1
+  },
+
+  "semantic_scholar": {
+    "query": "robotics humanoid manipulation embodied AI",
+    "fields": ["title", "abstract", "authors", "year", "citationCount", "externalIds", "url"],
+    "max_results": 20,
+    "sort": "citationCount",
+    "days_back": 7
+  },
+
+  "twitter_accounts": [
+    "jimfan",
+    "chelseabfinn",
+    "levine_sergey",
+    "BostonDynamics",
+    "FigureAI",
+    "1x_tech",
+    "agility_robotics",
+    "OpenAI",
+    "GoogleDeepMind",
+    "CMU_Robotics",
+    "MIT_CSAIL",
+    "StanfordAILab",
+    "nvidia",
+    "RoboticsToday",
+    "ieeespectrum"
+  ],
+
+  "youtube_channels": [
+    { "id": "UCnUYZLuoy1rq1aVMwx4aTzw", "name": "Boston Dynamics" },
+    { "id": "UCK3_NVHm4mMEMFnTlVZbmKQ", "name": "Figure AI" },
+    { "id": "UCaTBh2lrUZCCHhRSWfb4E5g", "name": "1X Technologies" },
+    { "id": "UCXgNowiGxwwnLeQ7DXTwXPg", "name": "MIT CSAIL" },
+    { "id": "UCbnokegX_Vrt1OSS_WoLLlg", "name": "Stanford AI Lab" },
+    { "id": "UCbmNph6atAoGfqLoCL_duAg", "name": "Two Minute Papers" },
+    { "id": "UCWX3yGbODI3HLbHoRhLEMlg", "name": "Yannic Kilcher" },
+    { "id": "UC7_gcs09iThXybpVgjHZ_7g", "name": "PBS Space Time" }
+  ],
+  "youtube_max_results": 20,
+
+  "github": {
+    "query": "robotics humanoid manipulation embodied-ai",
+    "language": "",
+    "min_stars": 50,
+    "max_results": 20,
+    "sort": "stars",
+    "order": "desc",
+    "days_back": 7
+  },
+
+  "google_news_keywords": {
+    "en": [
+      "humanoid robot",
+      "robot manipulation",
+      "embodied AI",
+      "foundation model robotics",
+      "legged robot",
+      "robot learning",
+      "Boston Dynamics",
+      "Figure AI",
+      "1X Technologies",
+      "Agility Robotics",
+      "Tesla Optimus",
+      "NVIDIA robotics",
+      "robot startup funding",
+      "robot arm manipulation",
+      "bipedal robot"
+    ],
+    "ko": [
+      "휴머노이드 로봇",
+      "로보틱스 투자",
+      "로봇 스타트업"
+    ]
+  },
+  "google_news_max_per_keyword": 10,
+
+  "linkedin_persons": [
+    { "name": "Marc Raibert", "role": "Boston Dynamics Founder", "profile_url": "" },
+    { "name": "Brett Adcock", "role": "Figure AI CEO", "profile_url": "" },
+    { "name": "Bernt Øyvind Børnich", "role": "1X Technologies CEO", "profile_url": "" },
+    { "name": "Pieter Abbeel", "role": "UC Berkeley / Covariant", "profile_url": "" },
+    { "name": "Chelsea Finn", "role": "Stanford", "profile_url": "" },
+    { "name": "Sergey Levine", "role": "UC Berkeley", "profile_url": "" },
+    { "name": "Jim Fan", "role": "NVIDIA", "profile_url": "" }
+  ],
+
+  "exclusion_keywords": ["drone", "UAV", "unmanned aerial", "드론", "무인항공", "quadrotor"]
+}

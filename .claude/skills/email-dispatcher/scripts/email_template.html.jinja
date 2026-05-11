@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ subject }}</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; color: #1a1a1a; }
+  .wrapper { max-width: 680px; margin: 0 auto; background: #ffffff; }
+  .header { background: #111827; color: #fff; padding: 20px 28px 16px; }
+  .header h1 { margin: 0 0 4px; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .header .meta { font-size: 12px; color: #9ca3af; }
+  .section-label { background: #f9fafb; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: 8px 28px; font-size: 11px; font-weight: 700; color: #6b7280; letter-spacing: 0.8px; text-transform: uppercase; }
+  .item { padding: 18px 28px 16px; border-bottom: 1px solid #f0f0f0; }
+  .item:last-child { border-bottom: none; }
+  .item-rank { display: inline-block; background: #111827; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+  .item-cat { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+  .cat-P { background: #dbeafe; color: #1d4ed8; }
+  .cat-S { background: #dcfce7; color: #15803d; }
+  .cat-N { background: #fef9c3; color: #a16207; }
+  .cat-H { background: #fce7f3; color: #be185d; }
+  .item-title { font-size: 15px; font-weight: 600; color: #111827; margin: 6px 0 4px; line-height: 1.4; }
+  .item-meta { font-size: 12px; color: #6b7280; margin-bottom: 10px; }
+  .item-bullets { margin: 0 0 10px; padding-left: 16px; }
+  .item-bullets li { font-size: 13px; line-height: 1.6; color: #374151; margin-bottom: 2px; }
+  .item-detail { background: #f9fafb; border-left: 3px solid #e5e7eb; padding: 10px 14px; margin: 8px 0; border-radius: 0 4px 4px 0; }
+  .item-detail .detail-label { font-size: 10px; font-weight: 700; color: #9ca3af; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 3px; }
+  .item-detail .detail-text { font-size: 12px; color: #4b5563; line-height: 1.55; }
+  .item-source { font-size: 12px; color: #6b7280; margin-top: 8px; }
+  .item-source a { color: #2563eb; text-decoration: none; }
+  .score-badge { display: inline-block; font-size: 10px; color: #6b7280; background: #f3f4f6; padding: 1px 6px; border-radius: 10px; margin-left: 6px; }
+  .footer { background: #f9fafb; border-top: 1px solid #e5e7eb; padding: 16px 28px; font-size: 12px; color: #9ca3af; }
+  .footer a { color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🤖 Robotics Intelligence Brief</h1>
+    <div class="meta">{{ date_str }} &nbsp;·&nbsp; 오늘의 {{ total_count }}선 &nbsp;·&nbsp; {{ category_summary }}</div>
+  </div>
+
+  {% set ns = namespace(current_cat="") %}
+  {% for item in items %}
+    {% if item.category != ns.current_cat %}
+      {% set ns.current_cat = item.category %}
+      <div class="section-label">
+        {% if item.category == "P" %}📄 논문 (Papers)
+        {% elif item.category == "S" %}📋 세미나 / 리포트
+        {% elif item.category == "N" %}📰 뉴스 (News)
+        {% elif item.category == "H" %}👤 인력 동향 (Hiring)
+        {% else %}{{ item.category }}
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="item">
+      <div>
+        <span class="item-rank">#{{ loop.index }}</span>
+        <span class="item-cat cat-{{ item.category }}">{{ item.category }}</span>
+        <span class="score-badge">★ {{ item.importance_score }}/10</span>
+      </div>
+      <div class="item-title">{{ item.title }}</div>
+      <div class="item-meta">
+        {{ item.key_figures or (item.authors | join(", ") if item.authors else "") }}
+        &nbsp;·&nbsp; {{ item.published_at[:10] }}
+      </div>
+
+      <ul class="item-bullets">
+        {% for line in item.brief_lines %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if item.full_summary %}
+      <div class="item-detail">
+        <div class="detail-label">상세 요약</div>
+        <div class="detail-text">{{ item.full_summary }}</div>
+      </div>
+      {% endif %}
+
+      {% if item.methodology %}
+      <div class="item-detail">
+        <div class="detail-label">방법론 / 기술 스택</div>
+        <div class="detail-text">{{ item.methodology }}</div>
+      </div>
+      {% endif %}
+
+      <div class="item-source">
+        🔗 <a href="{{ item.url }}">원문 보기</a>
+        {% if item.selection_reason %}
+        &nbsp;·&nbsp; <span style="color:#9ca3af">{{ item.selection_reason }}</span>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+
+  <!-- Footer -->
+  <div class="footer">
+    이 메일에 <strong>회신</strong>하면 다음 날 브리핑에 피드백이 반영됩니다.<br>
+    예: "3번은 별로였어요", "앞으로 드론 소식은 빼주세요", "인력 동향 더 넣어주세요"<br>
+    <br>
+    자동 발송 · Robotics Intelligence Agent · {{ date_str }}
+  </div>
+
+</div>
+</body>
+</html>
